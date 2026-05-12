@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   Crafting Table — Base layer
+   Cinematic dark theme, neon accents, glass surfaces.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #05060a;
+  --fg: #e8eaf2;
+  --muted: #8a8fa3;
+  --line: rgba(255, 255, 255, 0.08);
+
+  --grad-violet-cyan: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+  --grad-fuchsia-violet: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+  --grad-mint-cyan: linear-gradient(135deg, #34d399 0%, #22d3ee 100%);
+  --grad-amber-rose: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html,
+  body {
+    @apply bg-ink-950 text-zinc-100 antialiased;
+    font-feature-settings: "ss01", "cv11";
+    background-image:
+      radial-gradient(80% 60% at 50% -10%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+      radial-gradient(60% 50% at 100% 100%, rgba(34, 211, 238, 0.10) 0%, transparent 60%),
+      radial-gradient(50% 40% at 0% 100%, rgba(217, 70, 239, 0.08) 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+    color: white;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+@layer components {
+  /* Glass surface — the foundation of every card on the platform */
+  .glass {
+    @apply relative rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-strong {
+    @apply relative rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-2xl;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 40px 80px -40px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Animated gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, #fff 0%, #c4b5fd 35%, #67e8f9 70%, #fff 100%);
+    background-size: 200% 100%;
+    animation: shimmer 4.8s linear infinite;
+  }
+
+  .text-gradient-static {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #c4b5fd 0%, #67e8f9 100%);
+  }
+
+  /* The signature CTA button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-all;
+    background: linear-gradient(135deg, #8b5cf6, #d946ef 50%, #22d3ee);
+    background-size: 200% 200%;
+    box-shadow:
+      0 10px 30px -10px rgba(139, 92, 246, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn-primary:hover {
+    background-position: 100% 100%;
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.07];
+  }
+
+  /* Section heading helpers */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-zinc-300;
+  }
+
+  /* Subtle dotted grid background */
+  .bg-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Animated border (conic) */
+  .border-conic {
+    position: relative;
+    isolation: isolate;
+  }
+  .border-conic::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from 0deg,
+      rgba(139, 92, 246, 0.8),
+      rgba(34, 211, 238, 0.8),
+      rgba(217, 70, 239, 0.8),
+      rgba(139, 92, 246, 0.8)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spinSlow 10s linear infinite;
+    z-index: -1;
+  }
+
+  /* Hover lift card */
+  .lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-glow-sm;
+  }
+
+  /* Pinterest-style masonry helper */
+  .masonry {
+    column-gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .masonry { column-count: 2; }
+  }
+  @media (min-width: 1024px) {
+    .masonry { column-count: 3; }
+  }
+  @media (min-width: 1280px) {
+    .masonry { column-count: 4; }
+  }
+  .masonry > * {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    display: block;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black 60%, transparent 100%);
+    mask-image: linear-gradient(to right, black 60%, transparent 100%);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
